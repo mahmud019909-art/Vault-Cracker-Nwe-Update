@@ -90,7 +90,7 @@ public final class AutoOpener {
             return;
         }
 
-        boolean screenOk = mc.screen == null || mc.screen instanceof dev.fx.vaultopener.gui.VaultScreen;
+        boolean screenOk = mc.gui.screen() == null || mc.gui.screen() instanceof dev.fx.vaultopener.gui.VaultScreen;
         String note = null;
 
         for (VaultInfo v : vaults) {
@@ -165,7 +165,6 @@ public final class AutoOpener {
         Vec3 hit = new Vec3(cx + face.getStepX() * 0.5, cy + face.getStepY() * 0.5, cz + face.getStepZ() * 0.5);
         BlockHitResult bhr = new BlockHitResult(hit, face, pos, false);
         mc.gameMode.useItemOn(p, InteractionHand.MAIN_HAND, bhr);   // the normal player interaction
-        p.swing(InteractionHand.MAIN_HAND);
         used.put(pos, tickCount);
         lastUseTick = tickCount;
     }

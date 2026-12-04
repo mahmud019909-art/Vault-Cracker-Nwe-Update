@@ -11,7 +11,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,7 +24,7 @@ public class FxVaultClient implements ClientModInitializer {
         ModConfig.load();
         KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
         openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.fxsmartvault.open_gui", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_P, category));
+                "key.fxsmartvault.open_gui", InputConstants.KEY_P, category));
         ClientTickEvents.END_CLIENT_TICK.register(FxVaultClient::onTick);
         LOGGER.info("FX Smart Vault Auto Opener loaded (default key: P)");
     }
@@ -33,10 +32,10 @@ public class FxVaultClient implements ClientModInitializer {
     private static void onTick(Minecraft mc) {
         // consumeClick only fires while no screen is open, so this opens the GUI...
         while (openKey.consumeClick()) {
-            if (mc.screen == null && mc.player != null) ScreenHelper.open(new VaultScreen());
+            if (mc.gui.screen() == null && mc.player != null) ScreenHelper.open(new VaultScreen());
         }
         // ...and this lets the same key close it again.
-        if (mc.screen instanceof VaultScreen vs) vs.pollCloseKey();
+        if (mc.gui.screen() instanceof VaultScreen vs) vs.pollCloseKey();
         AutoOpener.tick(mc);
     }
 }

@@ -12,7 +12,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -157,7 +157,7 @@ public class VaultScreen extends Screen {
 
     /** Called every client tick: lets the same key (P) close the screen. */
     public void pollCloseKey() {
-        boolean down = GLFW.glfwGetKey(GLFW.glfwGetCurrentContext(), GLFW.GLFW_KEY_P) == GLFW.GLFW_PRESS;
+        boolean down = InputConstants.isKeyDown(InputConstants.KEY_P);
         boolean typing = search != null && search.isFocused();
         if (down && !prevP && !typing) { onClose(); return; }
         prevP = down;

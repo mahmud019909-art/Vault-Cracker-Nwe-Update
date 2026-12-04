@@ -9,20 +9,27 @@ import java.lang.reflect.Method;
 public final class ScreenHelper {
     private ScreenHelper() {}
 
-    /** Minecraft.setScreen was renamed setScreenAndShow in 26.2; try the new name first. */
+    /**
+     * Since 26.2 the screen lives on Minecraft#gui (setScreen was also renamed setScreenAndShow in some builds).
+     * Try the Gui object first, then Minecraft itself, with both method names.
+     */
     public static void open(Screen screen) {
         Minecraft mc = Minecraft.getInstance();
-        for (String name : new String[]{"setScreenAndShow", "setScreen"}) {
-            try {
-                Method m = Minecraft.class.getMethod(name, Screen.class);
-                m.invoke(mc, screen);
-                return;
-            } catch (NoSuchMethodException ignored) {
-            } catch (Exception e) {
-                FxVaultClient.LOGGER.error("Failed to open screen via {}", name, e);
-                return;
+        Object[] owners = {mc.gui, mc};
+        for (Object owner : owners) {
+            if (owner == null) continue;
+            for (String name : new String[]{"setScreenAndShow", "setScreen"}) {
+                try {
+                    Method m = owner.getClass().getMethod(name, Screen.class);
+                    m.invoke(owner, screen);
+                    return;
+                } catch (NoSuchMethodException ignored) {
+                } catch (Exception e) {
+                    FxVaultClient.LOGGER.error("Failed to open screen via {}.{}", owner.getClass().getSimpleName(), name, e);
+                    return;
+                }
             }
         }
-        FxVaultClient.LOGGER.error("No Minecraft method found to open a screen.");
+        FxVaultClient.LOGGER.error("No method found to open a screen.");
     }
 }
