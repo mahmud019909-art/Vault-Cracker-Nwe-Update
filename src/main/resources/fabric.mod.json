@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "fxsmartvault",
+  "version": "${version}",
+  "name": "FX Smart Vault Auto Opener",
+  "description": "Client-side mod that uses the matching Trial Key on a Vault only when your chosen item is shown in its loot preview.",
+  "authors": ["FX"],
+  "license": "MIT",
+  "icon": "assets/fxsmartvault/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.fx.vaultopener.FxVaultClient"] },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
